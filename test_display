@@ -1,0 +1,31 @@
+# test_display.py
+import machine
+import ssd1306 # <-- We are using the OTHER driver
+import time
+
+# --- Use the exact same pins as your config.py ---
+SCL_PIN = 3
+SDA_PIN = 2
+I2C_BUS = 1
+# ------------------------------------------------
+
+print("Running display test...")
+
+try:
+    i2c = machine.I2C(I2C_BUS, scl=machine.Pin(SCL_PIN), sda=machine.Pin(SDA_PIN))
+    
+    # --- Try to initialize as an SSD1306 display ---
+    # The default address 0x3C is assumed
+    display = ssd1306.SSD1306_I2C(128, 64, i2c)
+
+    display.fill(0) # Clear screen
+    display.text("It works!", 0, 0, 1)
+    display.text("This is an", 0, 10, 1)
+    display.text("SSD1306!", 0, 20, 1)
+    display.show() # MUST call show() to display
+    
+    print("Test message sent. Check your screen.")
+
+except Exception as e:
+    print(f"Error: {e}")
+    print("Test failed. Check wiring and I2C address.")
